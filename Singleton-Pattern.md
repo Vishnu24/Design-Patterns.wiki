@@ -18,7 +18,8 @@ public class EagerSingleton {
     }
 }
 </pre>
-### 2. Static Block Initialization : Static block initialization implementation is similar to eager initialization, except that instance of class is created in the static block that provides option for exception handling.
+### 2. Static Block Initialization : 
+Static block initialization implementation is similar to eager initialization, except that instance of class is created in the static block that provides option for exception handling.
 <pre lang="java">
 public class StaticBlockSingleton {
  
@@ -40,7 +41,8 @@ public class StaticBlockSingleton {
     }
 }
 </pre>
-### 3. Lazy Initialization : Lazy initialization method to implement Singleton pattern creates the instance in the global access method.
+### 3. Lazy Initialization : 
+Lazy initialization method to implement Singleton pattern creates the instance in the global access method.
 
 <pre lang="java">
 public class LazyInitializedSingleton {
