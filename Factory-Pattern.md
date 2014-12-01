@@ -11,6 +11,44 @@ Factory design pattern in Java one of the core design pattern which is used heav
 
 ## Implementation
 
+Steps:
+1. Create an interface Currency.java.
+
+`
+ interface Currency {
+       String getSymbol();
+}
+`
+
+2. Create concrete classes implementing the same interface.
+      * Rupee.java, SGDollar.java, USDollar.java
+
+
+`
+ // Concrete Rupee Class code
+class Rupee implements Currency {
+       @Override
+       public String getSymbol() {
+              return "Rs";
+       }
+}
+
+// Concrete SGD class Code
+class SGDollar implements Currency {
+       @Override
+       public String getSymbol() {
+              return "SGD";
+       }
+}
+
+// Concrete US Dollar code
+class USDollar implements Currency {
+       @Override
+       public String getSymbol() {
+              return "USD";
+       }
+}
+`
 ## Benefits of Factory Pattern 
 1. Factory pattern provides approach to code for interface rather than implementation.
 2. Factory pattern removes the instantiation of actual implementation classes from client code, making it more robust, less coupled and easy to extend.
@@ -28,5 +66,3 @@ Factory design pattern in Java one of the core design pattern which is used heav
 ## Examples
 1. java.util.Calendar, ResourceBundle and NumberFormat getInstance() methods uses Factory pattern.
 2. valueOf() method in wrapper classes like Boolean, Integer etc.
-
-
