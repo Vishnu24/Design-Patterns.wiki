@@ -1,0 +1,1 @@
+Here are some problems on design pattern as well as find the solution how can you solve them out.
