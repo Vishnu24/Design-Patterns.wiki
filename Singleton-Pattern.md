@@ -60,3 +60,70 @@ public class LazyInitializedSingleton {
 }
 </pre>
 The above implementation works fine in case of single threaded environment but when it comes to multithreaded systems, it can cause issues if multiple threads are inside the if loop at the same time. It will destroy the singleton pattern and both threads will get the different instances of singleton class.
+
+### 4. Thread safe Singleton: 
+The easier way to create a thread-safe singleton class is to make the global access method synchronized, so that only one thread can execute this method at a time. General implementation of this approach is like the below class.
+<pre lang="java">
+public class ThreadSafeSingleton {
+ 
+    private static ThreadSafeSingleton instance;
+     
+    private ThreadSafeSingleton(){}
+     
+    public static synchronized ThreadSafeSingleton getInstance(){
+        if(instance == null){
+            instance = new ThreadSafeSingleton();
+        }
+        return instance;
+    }
+}
+
+OR 
+public class ThreadSafeSingleton {
+ 
+    private static ThreadSafeSingleton instance;
+     
+    private ThreadSafeSingleton(){}
+     
+    public static ThreadSafeSingleton getInstance(){
+        if(instance == null){
+            synchronized (ThreadSafeSingleton.class) {
+            instance = new ThreadSafeSingleton();
+          }
+        }
+        return instance;
+    }
+}
+</pre>
+### 5. Double Checked Locking: 
+Above implementation works fine and provides thread-safety but it reduces the performance because of cost associated with the synchronized method, although we need it only for the first few threads who might create the separate instances (Read: Java Synchronization). To avoid this extra overhead every time, double checked locking principle is used. In this approach, the synchronized block is used inside the if condition with an additional check to ensure that only one instance of singleton class is created.
+                 Lets see how. Suppose there are two threads T1 and T2. Both comes to create instance and execute “instance==null”, now both threads have identified instance variable to null thus assume they must create an instance. They sequentially goes to synchronized block and create the instances. At the end, we have two instances in our application.
+<pre lang="java">
+public static ThreadSafeSingleton getInstanceUsingDoubleLocking(){
+    if(instance == null){
+        synchronized (ThreadSafeSingleton.class) {
+            if(instance == null){
+                instance = new ThreadSafeSingleton();
+            }
+        }
+    }
+    return instance;
+}
+</pre>
+
+### 5. Bill Pugh Solution:
+Bill Pugh was main force behind java memory model changes. His principle “Initialization-on-demand holder idiom” also uses static block but in different way. It suggest to use static inner class.
+<pre lang="java">
+public class BillPughSingleton {
+ 
+    private BillPughSingleton(){}
+     
+    private static class SingletonHelper{
+        private static final BillPughSingleton INSTANCE = new BillPughSingleton();
+    }
+     
+    public static BillPughSingleton getInstance(){
+        return SingletonHelper.INSTANCE;
+    }
+}
+</pre>
