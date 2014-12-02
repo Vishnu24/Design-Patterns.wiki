@@ -113,6 +113,8 @@ public static ThreadSafeSingleton getInstanceUsingDoubleLocking(){
 
 ### 5. Bill Pugh Solution:
 Bill Pugh was main force behind java memory model changes. His principle “Initialization-on-demand holder idiom” also uses static block but in different way. It suggest to use static inner class.
+              Notice the private inner static class that contains the instance of the singleton class. When the singleton class is loaded, SingletonHelper class is not loaded into memory and only when someone calls the getInstance method, this class gets loaded and creates the Singleton class instance.
+This is the most widely used approach for Singleton class as it doesn’t require synchronization. I am using this approach in many of my projects and it’s easy to understand and implement also.
 <pre lang="java">
 public class BillPughSingleton {
  
@@ -124,6 +126,17 @@ public class BillPughSingleton {
      
     public static BillPughSingleton getInstance(){
         return SingletonHelper.INSTANCE;
+    }
+}
+</pre>
+
+### 6. Enum Singleton:
+To overcome this situation with Reflection, Joshua Bloch suggests the use of Enum to implement Singleton design pattern as Java ensures that any enum value is instantiated only once in a Java program. Since Java Enum values are globally accessible, so is the singleton. The drawback is that the enum type is somewhat inflexible; for example, it does not allow lazy initialization.
+<pre lang="java">
+public enum EnumSingleton {
+    INSTANCE;
+    public void someMethod(String param) {
+        // some class member
     }
 }
 </pre>
