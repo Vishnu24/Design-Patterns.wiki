@@ -17,14 +17,14 @@ When there are inheritance hierarchies creating concrete implementation, you loo
 Example included in Java project.
 
 Step 1. Creating Implementor :  Create bridge implementer interface as IDraw.
-'''
+<pre lang="java">
 public interface IDraw {
  public void drawColor( );
 }
-'''
+</pre>
 
 Step 2  Concrete Implementation:  Create concrete bridge implementer classes implementing the IDraw interface.
-'''
+<pre lang="java">
 public class GreenColor implements IDraw{
 	@Override
 	public void drawColor() {
@@ -39,9 +39,9 @@ public class RedColor implements IDraw{
 		System.out.println("Red Color");
 	}
 }
-'''
+</pre>
 Step 3 Abstraction :  Create an abstract class Shape using the IDraw interface.
-'''
+<pre lang="java">
 public abstract class Shape {
 	protected IDraw iDraw;
 	protected Shape(IDraw drawAPI) {
@@ -49,10 +49,10 @@ public abstract class Shape {
 	}
 	public abstract void draw();
 }
-'''
+</pre>
 
 Step 4 Refined Abstraction : Create concrete class Circle and Rectangle extending Shape
-'''
+<pre lang="java">
 public class Circle extends Shape {
 	protected Circle(IDraw iDraw) {
 		super(iDraw);
@@ -72,10 +72,10 @@ public class Rectangleextends Shape {
            iDraw.drawColor();
 	}
 }
-'''
+</pre>
 
 Step 5 Bridge Pattern Demo : Use the Shape and IDraw classes to draw different color Shapes.
-'''
+<pre lang="java">
 public class BridgePatternDemo {
 	public static void main(String[] args) {
         Shape rect = new Rectangle(new RedColor());
@@ -85,7 +85,7 @@ public class BridgePatternDemo {
         circle.draw();
     }
 }
-'''
+</pre>
 
 # Bridge Vs Adapter Design Pattern
 
