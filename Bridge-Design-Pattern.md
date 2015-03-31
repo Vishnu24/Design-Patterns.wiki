@@ -16,6 +16,76 @@ When there are inheritance hierarchies creating concrete implementation, you loo
 # Implementation with example.
 Example included in Java project.
 
+Step 1. Creating Implementor :  Create bridge implementer interface as IDraw.
+'''
+public interface IDraw {
+ public void drawColor( );
+}
+'''
+
+Step 2  Concrete Implementation:  Create concrete bridge implementer classes implementing the IDraw interface.
+'''
+public class GreenColor implements IDraw{
+	@Override
+	public void drawColor() {
+		// TODO Auto-generated method stub
+		System.out.println("Green Color");
+	}
+}
+public class RedColor implements IDraw{
+	@Override
+	public void drawColor() {
+		// TODO Auto-generated method stub
+		System.out.println("Red Color");
+	}
+}
+'''
+Step 3 Abstraction :  Create an abstract class Shape using the IDraw interface.
+'''
+public abstract class Shape {
+	protected IDraw iDraw;
+	protected Shape(IDraw drawAPI) {
+		this.iDraw = drawAPI;
+	}
+	public abstract void draw();
+}
+'''
+
+Step 4 Refined Abstraction : Create concrete class Circle and Rectangle extending Shape
+'''
+public class Circle extends Shape {
+	protected Circle(IDraw iDraw) {
+		super(iDraw);
+	}
+	@Override
+	public void draw() {
+           iDraw.drawColor();
+	}
+}
+
+public class Rectangleextends Shape {
+	protected Rectangle(IDraw iDraw) {
+		super(iDraw);
+	}
+	@Override
+	public void draw() {
+           iDraw.drawColor();
+	}
+}
+'''
+
+Step 5 Bridge Pattern Demo : Use the Shape and IDraw classes to draw different color Shapes.
+'''
+public class BridgePatternDemo {
+	public static void main(String[] args) {
+        Shape rect = new Rectangle(new RedColor());
+        rect.draw();
+         
+        Shape circle = new Circle(new GreenColor());
+        circle.draw();
+    }
+}
+'''
 
 # Bridge Vs Adapter Design Pattern
 
