@@ -226,4 +226,4 @@ This is another potential candidate for Singleton pattern because this has a per
 
    ###  Cache: 
 We can use the cache as a singleton object as it can have a global point of reference and for all future calls to the cache object the client application will use the in-memory object.
-You can download the complete reference with source code sample.
+You can download the complete reference with source code sample.It also contains the Complete Guide that will help you to go through with this.
