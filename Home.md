@@ -32,16 +32,16 @@ these design patterns show you how to glue different pieces of a system together
 ### Behavioral Design Pattern
 A behavioral pattern abstracts an action you want to take from the object or class that takes the action. By changing the object or class, you can change the algorithm used, the objects affected, or the behavior, while still retaining the same * basic interface for client classes.
 * Chain Of Responsibility Pattern
-* Command Pattern
+* [Command Pattern](https://www.journaldev.com/1624/command-design-pattern)
 * Interpreter Pattern
 * Iterator Pattern
-* Mediator Pattern
+* [Mediator Pattern](https://www.journaldev.com/1730/mediator-design-pattern-java)
 * Memento Pattern
 * Observer Pattern
-* State Pattern
+* [State Pattern](https://www.journaldev.com/1751/state-design-pattern-java)
 * Strategy Pattern
-* Template Pattern
-* Visitor Pattern
+* [Template Pattern](https://www.journaldev.com/1763/template-method-design-pattern-in-java)
+* [Visitor Pattern](https://www.journaldev.com/1769/visitor-design-pattern-java)
 
 Refrences :+1: 
 * https://www.journaldev.com/1827/java-design-patterns-example-tutorial
