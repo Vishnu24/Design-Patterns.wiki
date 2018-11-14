@@ -22,12 +22,12 @@ These design patterns provide a way to create objects while hiding the creation 
 ### Structural Design Pattern : 
 these design patterns show you how to glue different pieces of a system together in a flexible and extensible fashion. Structural patterns help you guarantee that when one of the parts changes, the entire structure does not need to change.
 1. [Adapter Pattern](https://www.journaldev.com/1827/java-design-patterns-example-tutorial#adapter-pattern)
-1. Bridge Pattern
-1. Composite Pattern
-1. Decorator Pattern
-1. Facade Pattern
-1. Flyweight Pattern
-1. Proxy Pattern
+1. [Bridge Pattern](https://www.journaldev.com/1491/bridge-design-pattern-java)
+1. [Composite Pattern](https://www.journaldev.com/1535/composite-design-pattern-in-java)
+1. [Decorator Pattern](https://www.journaldev.com/1540/decorator-design-pattern-in-java-example)
+1. [Facade Pattern](https://www.journaldev.com/1557/facade-design-pattern-in-java)
+1. [Flyweight Pattern](https://www.journaldev.com/1827/java-design-patterns-example-tutorial#flyweight-pattern)
+1. [Proxy Pattern](https://www.journaldev.com/1572/proxy-design-pattern)
 
 ### Behavioral Design Pattern
 A behavioral pattern abstracts an action you want to take from the object or class that takes the action. By changing the object or class, you can change the algorithm used, the objects affected, or the behavior, while still retaining the same * basic interface for client classes.
