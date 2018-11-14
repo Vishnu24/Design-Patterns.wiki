@@ -14,14 +14,14 @@ Java Design Patterns are divided into three categories – Creational, Structura
 ### Creational Patterns
 These design patterns provide a way to create objects while hiding the creation logic, rather than instantiating objects directly using new operator. This gives program more flexibility in deciding which objects need to be created for a given use case.
 1. [Factory Pattern](https://github.com/Vishnu24/Design-Patterns/wiki/Factory-Pattern)
-1. Abstract Factory Pattern
+1. [Abstract Factory Pattern](https://www.journaldev.com/1418/abstract-factory-design-pattern-in-java)
 1. [Singleton Pattern](https://github.com/Vishnu24/Design-Patterns/wiki/Singleton-Pattern)
-1. Prototype Pattern
+1. [Prototype Pattern](https://www.journaldev.com/1440/prototype-design-pattern-in-java)
 1. [Builder Pattern](https://www.journaldev.com/1827/java-design-patterns-example-tutorial#builder-pattern)
 
 ### Structural Design Pattern : 
 these design patterns show you how to glue different pieces of a system together in a flexible and extensible fashion. Structural patterns help you guarantee that when one of the parts changes, the entire structure does not need to change.
-1. Adapter Pattern
+1. [Adapter Pattern](https://www.journaldev.com/1827/java-design-patterns-example-tutorial#adapter-pattern)
 1. Bridge Pattern
 1. Composite Pattern
 1. Decorator Pattern
