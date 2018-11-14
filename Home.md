@@ -17,7 +17,7 @@ These design patterns provide a way to create objects while hiding the creation 
 1. Abstract Factory Pattern
 1. [Singleton Pattern](https://github.com/Vishnu24/Design-Patterns/wiki/Singleton-Pattern)
 1. Prototype Pattern
-1. [Builder Pattern](https://github.com/Vishnu24/Design-Patterns/wiki/Builder-Design-Pattern)
+1. [Builder Pattern](https://www.journaldev.com/1827/java-design-patterns-example-tutorial#builder-pattern)
 
 ### Structural Design Pattern : 
 these design patterns show you how to glue different pieces of a system together in a flexible and extensible fashion. Structural patterns help you guarantee that when one of the parts changes, the entire structure does not need to change.
